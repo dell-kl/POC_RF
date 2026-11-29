@@ -12,17 +12,18 @@ Para esta iniciativa se consideran reservas previamente registradas e identidade
 
 ## Capacidades generales de RentCar
 
-- **CAP-01 — Gestión de reservas:** consulta de reservas, consulta de detalle y cancelación.
+- **CAP-01 — Gestión de reservas:** consulta de reservas, consulta de detalle y cancelación. Reservacion de vehiculos.
 
 | **RF** | **CAP** | **DESCRIPCIÓN** | **ACTOR** | **OBSERVACIÓN** |
 | ------ | ------- | --------------- | --------- | --------------- |
 | RF-01 | CAP-01 | El sistema debe permitir al cliente consultar sus reservas. | Cliente | |
-| RF-02 | CAP-01 | El sistema debe permitir al cliente consultar el detalle de una reserva mediante su identificador. | Cliente | |
-| RF-03 | CAP-01 | El sistema debe permitir al cliente cancelar una reserva mediante su identificador, actualizando su estado a Cancelada. | Cliente | |
+| RF-02 | CAP-01 | El sistema debe permitir al cliente consultar el detalle de una reserva. | Cliente | |
+| RF-03 | CAP-01 | El sistema debe permitir al cliente cancelar su reserva, actualizando su estado a Cancelada. | Cliente | |
+ | RF-04| CAP-01 | El sistema debe permitir al cliente reservar su vehiculo | Cliente | 
+
 
 ## Restricciones de alcance
 
 - Los clientes y las reservas se encuentran registrados previamente.
-- No se contempla el registro de clientes ni la creación de reservas.
+- No se contempla el registro de clientes.
 - No se contempla la gestión de vehículos, pagos, reembolsos ni notificaciones.
-- La gestión de credenciales y el ciclo de vida de las sesiones quedan fuera del alcance.

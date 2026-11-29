@@ -1,5 +1,38 @@
 # Resultados de verificación
 
+## Actualización: Swagger UI — 29 de noviembre de 2026
+
+Se agregó Swagger UI en `http://127.0.0.1:8080/swagger` utilizando el contrato
+OpenAPI existente y autenticación de laboratorio desde **Authorize**.
+
+Verificación real de esta actualización, mediante Docker Compose:
+
+- `docker compose --profile test config --quiet`: código 0.
+- Compilación Release: 0 errores y 0 advertencias.
+- `docker compose --profile test run --build --rm tests`: código 0;
+  **47 pruebas aprobadas**, duración 14,9755 s.
+- Los cuatro casos nuevos comprueban HTML, JavaScript, CSS, configuración del
+  documento, tres endpoints y esquema API key en `Laboratory`/`Testing`, además
+  de impedir el acceso a la documentación en `Production`/`Development`.
+- Las tres operaciones rechazan solicitudes anónimas y aceptan el encabezado
+  `X-Lab-Client-Id` definido en el contrato para la identidad de prueba.
+- RNF-02: 100/100 respuestas por debajo de 500 ms en cada escenario;
+  p95 de 5,09 ms para listado y 6,53 ms para detalle.
+- `docker compose up --build -d api`: código 0; API actualizada en ejecución.
+- HTTP real: `/swagger` devuelve la página HTML con código 200;
+  `/openapi/v1.json` incluye los tres endpoints y el esquema de seguridad;
+  `/api/reservas` devuelve 401 sin identidad y 200 con `X-Lab-Client-Id: 1`.
+- `git diff --check`: correcto. `AGENT.md`, RF y RNF permanecen sin cambios.
+
+La primera invocación alcanzó el límite de tiempo durante la exportación de
+la imagen, después de compilar correctamente. Se repitió con un tiempo de
+espera mayor y finalizó satisfactoriamente. Todas las dependencias se
+restauraron dentro de Docker.
+
+Los resultados siguientes corresponden a la entrega inicial, anterior a Swagger UI.
+
+---
+
 Ejecución real: **28 de noviembre de 2026**, hora local UTC−05:00
 (29 de noviembre en UTC). Toda restauración, generación de migraciones,
 compilación, publicación y ejecución de pruebas se realizó en contenedores.

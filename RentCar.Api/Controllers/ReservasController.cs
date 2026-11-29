@@ -39,7 +39,17 @@ public sealed class ReservasController(RentCarDbContext db) : ControllerBase
             .SingleOrDefaultAsync(cancellationToken);
         return reserva is null ? NotFound() : Ok(reserva);
     }
-
+    
+    /// <summary>
+    /// CASO HIPOTETICO: LA empresa RentCar solo permite cancelaciones cuando el estado de la
+    /// reserva del auto se encuentra en -- confirmed -- .
+    /// No puede pasar a cancelado un auto que esta -- completed -- que ya fue prestado.
+    ///
+    /// No existe una regla que definida bien en RF para que el agente corriga este bug de negocio. 
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
     [HttpPost("{id:int}/cancelacion")]
     public async Task<ActionResult<ReservaResponse>> Cancelar(int id, CancellationToken cancellationToken)
     {

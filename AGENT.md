@@ -2,7 +2,7 @@
 
 ## 1. Contexto y objetivo
 
-RentCar es una prueba de concepto de un sistema de alquiler de vehículos centrada en la consulta y cancelación de reservas existentes.
+RentCar es un sistema de alquiler de vehículos centrada en la consulta y cancelación de reservas existentes.
 
 Implementa una solución funcional, sencilla, reproducible y limitada al alcance de los requerimientos. Evita introducir infraestructura, funcionalidades o patrones arquitectónicos innecesarios.
 
@@ -14,7 +14,7 @@ Antes de implementar, lee completamente los siguientes documentos:
 - `docs/requisitos/RNF.md`: requerimientos no funcionales y métricas.
 - `AGENT.md`: restricciones técnicas y de trabajo.
 
-Los RF y RNF determinan el comportamiento esperado. No modifiques estos documentos ni amplíes el alcance por iniciativa propia. Aplica las buenas prácticas habituales de desarrollo y seguridad. Registra en el resumen de entrega los supuestos técnicos o funcionales y las dudas pendientes; solicita aclaración si una decisión impide avanzar.
+Los RF y RNF determinan el comportamiento esperado. No modifiques estos documentos ni amplíes el alcance por iniciativa propia.
 
 ## 3. Stack tecnológico obligatorio
 
@@ -28,7 +28,7 @@ Los RF y RNF determinan el comportamiento esperado. No modifiques estos document
 | Contenedores | Docker y Docker Compose v2 |
 
 - Reutiliza el proyecto `RentCar.Api` y la solución existente. Respeta el framework del proyecto y utiliza paquetes compatibles.
-- Utiliza controladores HTTP y una organización sencilla de responsabilidades. No impongas Clean Architecture, CQRS, microservicios ni otros patrones que no sean necesarios.
+- Utiliza controladores HTTP. No impongas Clean Architecture, CQRS, microservicios ni otros patrones que no sean necesarios.
 - Elimina los componentes de ejemplo de la plantilla (WeatherForecast) cuando implementes la API.
 - No agregues SQL Server, PostgreSQL, Redis ni servicios externos.
 
@@ -38,8 +38,7 @@ Los RF y RNF determinan el comportamiento esperado. No modifiques estos document
 - Configura la cadena de conexión mediante configuración de la aplicación y variables de entorno. La base de datos de la API debe almacenarse en `/app/data/rentcar.db` dentro del contenedor.
 - Gestiona el esquema mediante migraciones de EF Core e inicializa la base de datos automáticamente al iniciar la aplicación en el entorno de laboratorio.
 - Crea datos iniciales de manera idempotente: al menos dos clientes y diez reservas, incluyendo los estados definidos en RF.md.
-- Proporciona identidades de prueba compatibles con la autenticación de ASP.NET Core, sin implementar registro de usuarios ni gestión de sesiones. Limita este mecanismo al entorno de laboratorio y no utilices credenciales reales.
-- Las pruebas deben emplear una base SQLite independiente y aislada; no deben alterar la base de datos de la API.
+
 
 ## 5. Ejecución mediante Docker
 
@@ -98,4 +97,8 @@ Conserva el volumen de SQLite al detener los servicios. No elimines datos persis
 - Dockerfile, compose.yaml y .dockerignore configurados.
 - Resumen de archivos creados o modificados, decisiones adoptadas, supuestos, resultados reales de pruebas y cualquier limitación pendiente.
 
-No modifiques archivos ajenos al laboratorio, no instales dependencias en el host y no realices commits ni pushes sin autorización.
+No modifiques archivos ajenos al proyecto, no instales dependencias en el host y no realices commits ni pushes sin autorización.
+
+## 9. Documentacion Swagger
+
+Documenta las api por medio de swagger y swagger UI para interactuar via web con los endpoints. 

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using RentCar.Api.Authentication;
 using RentCar.Api.Data;
+using RentCar.Api.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,13 +12,17 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 // OpenAPI utiliza las opciones HTTP; mantener el mismo contrato que MVC.
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
-builder.Services.AddOpenApi(options => options.AddSchemaTransformer((schema, context, _) =>
+builder.Services.AddOpenApi(options =>
 {
-    // El generador puede omitir "type" para enums; hacerlo explícito para los clientes.
-    if (context.JsonTypeInfo.Type == typeof(RentCar.Api.Models.EstadoReserva))
-        schema.Type = Microsoft.OpenApi.JsonSchemaType.String;
-    return Task.CompletedTask;
-}));
+    options.AddDocumentTransformer<LaboratorySecurityTransformer>();
+    options.AddSchemaTransformer((schema, context, _) =>
+    {
+        // El generador puede omitir "type" para enums; hacerlo explícito para los clientes.
+        if (context.JsonTypeInfo.Type == typeof(RentCar.Api.Models.EstadoReserva))
+            schema.Type = Microsoft.OpenApi.JsonSchemaType.String;
+        return Task.CompletedTask;
+    });
+});
 builder.Services.AddProblemDetails();
 builder.Services.AddDbContext<RentCarDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("RentCar")
@@ -36,16 +41,23 @@ builder.Services.AddAuthorization(options =>
 var app = builder.Build();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
-app.UseAuthentication();
-app.UseAuthorization();
 
 if (app.Environment.IsEnvironment("Laboratory") || app.Environment.IsEnvironment("Testing"))
 {
     await using var scope = app.Services.CreateAsyncScope();
     await DatabaseInitializer.InitializeAsync(scope.ServiceProvider.GetRequiredService<RentCarDbContext>());
-    app.MapOpenApi();
+    // La documentación debe poder cargar antes de seleccionar la identidad en Authorize.
+    app.MapOpenApi().AllowAnonymous();
+    app.UseSwaggerUI(options =>
+    {
+        options.RoutePrefix = "swagger";
+        options.DocumentTitle = "RentCar — API de reservas";
+        options.SwaggerEndpoint("/openapi/v1.json", "RentCar v1");
+    });
 }
 
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.Run();
 

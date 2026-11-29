@@ -67,6 +67,24 @@ El encabezado identifica al cliente de prueba; no representa un secreto ni
 verifica la identidad real de una persona. La API se publica exclusivamente
 en `127.0.0.1:8080`. No hay registro ni sesiones.
 
+### Documentación interactiva Swagger
+
+`Swashbuckle.AspNetCore.SwaggerUI` 10.3.1 incorpora la interfaz y sus recursos
+estáticos en `/swagger`. Se utiliza el documento existente de
+`Microsoft.AspNetCore.OpenApi` en `/openapi/v1.json`.
+
+La interfaz y el JSON se habilitan únicamente en `Laboratory`/`Testing`. La UI
+se sirve antes del middleware de autorización y el endpoint del documento lleva
+`AllowAnonymous`, de modo que el navegador puede cargar la documentación antes
+de elegir un cliente. Las rutas de reservas siguen pasando por autenticación y
+autorización.
+
+`LaboratorySecurityTransformer` describe el encabezado `X-Lab-Client-Id` como un
+esquema OpenAPI `apiKey` y lo exige para las operaciones del documento. Esto
+habilita **Authorize** y el envío de la identidad mediante **Try it out**.
+La configuración se comprueba con pruebas de acceso al HTML/recursos/JSON,
+presencia de los tres endpoints, envío del encabezado y aislamiento por entorno.
+
 ## Migraciones y reproducibilidad
 
 La migración y su snapshot se generan mediante EF Core en el contenedor SDK.

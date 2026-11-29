@@ -30,6 +30,8 @@ X-Lab-Client-Id: 1
 POST {{host}}/api/reservas/999/cancelacion
 X-Lab-Client-Id: {{cliente}}
 
-### Contrato OpenAPI en laboratorio (autenticado)
+### Contrato OpenAPI en laboratorio (acceso público a documentación)
 GET {{host}}/openapi/v1.json
-X-Lab-Client-Id: {{cliente}}
+
+### Interfaz Swagger UI (abrir también en el navegador)
+GET {{host}}/swagger/index.html

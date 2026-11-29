@@ -78,7 +78,24 @@ curl -H 'X-Lab-Client-Id: 1' http://127.0.0.1:8080/api/reservas/1
 curl -X POST -H 'X-Lab-Client-Id: 1' http://127.0.0.1:8080/api/reservas/1/cancelacion
 ```
 
-OpenAPI está en `/openapi/v1.json` en laboratorio, también autenticado.
+## Swagger UI
+
+Después de iniciar la API, abre **http://127.0.0.1:8080/swagger** para ver los
+tres endpoints de reservas, sus parámetros y respuestas.
+
+1. Pulsa **Authorize**.
+2. Introduce `1` (Ana) o `2` (Luis) como valor de `X-Lab-Client-Id` y confirma.
+3. Selecciona un endpoint, pulsa **Try it out**, completa el `id` si corresponde
+   y pulsa **Execute**.
+
+Swagger enviará el encabezado de laboratorio en cada operación. Ana tiene las
+reservas 1–5 y Luis las 6–10. Una cancelación ejecutada desde Swagger modifica
+la reserva persistida.
+
+La interfaz y `/openapi/v1.json` son accesibles sin identidad únicamente en
+`Laboratory`/`Testing`, para poder cargar la documentación y seleccionar el
+cliente. Las operaciones de reservas requieren autenticación. Los recursos de
+Swagger UI se sirven desde la propia aplicación.
 
 ## Persistencia y configuración
 
