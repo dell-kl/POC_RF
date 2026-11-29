@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RentCar.Api/RentCar.Api.csproj" />
+  <Project Path="RentCar.Tests/RentCar.Tests.csproj" />
+</Solution>

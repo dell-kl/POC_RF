@@ -7,7 +7,7 @@ using RentCar.Api.Data;
 using RentCar.Api.Models;
 
 namespace RentCar.Api.Controllers;
-
+    
 public sealed record ReservaResponse(
     int Id, int ClienteId, string Vehiculo, DateOnly FechaInicio, DateOnly FechaFin, EstadoReserva Estado);
 

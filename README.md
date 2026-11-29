@@ -30,7 +30,9 @@ El servicio `tests` está bajo el perfil `test`; su código de salida es el de
 `dotnet test` (distinto de cero si falla). Compila ambos proyectos en Release.
 No monta el volumen de la API: crea archivos SQLite únicos bajo `/tmp`, en tmpfs.
 Los resultados y las métricas de rendimiento aparecen en la salida de pruebas.
-La solución existente está en `RentCar.Api/RentCar.Api.slnx`.
+La solución está en `RentCar.slnx`, en la raíz del laboratorio. En Rider,
+abre esta solución y selecciona la vista File System para navegar también por
+la documentación y los archivos de contenedores.
 
 ## Identidades y solicitudes
 

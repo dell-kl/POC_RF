@@ -116,7 +116,7 @@ entorno de ejecución y se registran en `docs/verificacion.md`.
 | Archivos | Cambio |
 | --- | --- |
 | `RentCar.Api/Program.cs`, `appsettings.json` | Registro de EF, autenticación, autorización, errores, contrato JSON e inicialización |
-| `RentCar.Api/RentCar.Api.csproj`, `RentCar.Api.slnx`, `global.json` | Paquetes EF 10, referencia al proyecto de pruebas y selección de SDK |
+| `RentCar.Api/RentCar.Api.csproj`, `RentCar.slnx`, `RentCar.Api/global.json` | Paquetes EF 10, referencia al proyecto de pruebas y selección de SDK |
 | `RentCar.Api/Models/*`, `Data/*`, `Migrations/*` | Entidades, SQLite, seed, migración y snapshot |
 | `RentCar.Api/Authentication/*`, `Controllers/ReservasController.cs` | Identidad de laboratorio y operaciones de reservas |
 | `RentCar.Api/WeatherForecast.cs`, `Controllers/WeatherForecastController.cs` | Eliminados componentes de ejemplo |
