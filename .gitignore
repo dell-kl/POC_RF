@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/.idea/
+**/.vs/
+**/.vscode/
+.obsidian/
+**/*.db
+**/*.db-*
+**/*.sqlite*
+**/TestResults/
+**/*.user
+**/*.suo
+.env*

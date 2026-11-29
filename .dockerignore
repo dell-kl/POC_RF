@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/.idea/
+**/.vs/
+**/.vscode/
+**/.git/
+.obsidian/
+**/*.db
+**/*.db-*
+**/*.sqlite*
+**/TestResults/
+**/*.user
+**/*.suo
+.env*
+docs/
