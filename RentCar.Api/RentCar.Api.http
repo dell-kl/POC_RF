@@ -1,0 +1,35 @@
+@host = http://127.0.0.1:8080
+@cliente = 1
+
+### RF-01: cinco reservas de Ana (Luis: cliente 2, reservas 6 a 10)
+GET {{host}}/api/reservas
+X-Lab-Client-Id: {{cliente}}
+Accept: application/json
+
+### RF-02: detalle de una reserva propia
+GET {{host}}/api/reservas/1
+X-Lab-Client-Id: {{cliente}}
+Accept: application/json
+
+### RF-03: cancelar (200, también si ya estaba cancelada)
+POST {{host}}/api/reservas/1/cancelacion
+X-Lab-Client-Id: {{cliente}}
+
+### RNF-03: comprobar el estado persistido
+GET {{host}}/api/reservas/1
+X-Lab-Client-Id: {{cliente}}
+
+### RNF-01: sin identidad (401)
+GET {{host}}/api/reservas
+
+### Reserva de otro cliente (404)
+GET {{host}}/api/reservas/6
+X-Lab-Client-Id: 1
+
+### Reserva inexistente (404)
+POST {{host}}/api/reservas/999/cancelacion
+X-Lab-Client-Id: {{cliente}}
+
+### Contrato OpenAPI en laboratorio (autenticado)
+GET {{host}}/openapi/v1.json
+X-Lab-Client-Id: {{cliente}}
