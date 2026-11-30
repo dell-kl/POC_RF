@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using RentCar.Api.Controllers;
+using RentCar.Api.Contracts;
 using RentCar.Api.Data;
 using RentCar.Api.Models;
 
@@ -35,7 +35,10 @@ public sealed class PersistenceTests
                 await DatabaseInitializer.InitializeAsync(db);
                 Assert.Equal(2, await db.Clientes.CountAsync());
                 Assert.Equal(10, await db.Reservas.CountAsync());
-                Assert.Single(await db.Database.GetAppliedMigrationsAsync());
+                Assert.Equal(10, await db.Vehiculos.CountAsync());
+                Assert.Equal(2, (await db.Database.GetAppliedMigrationsAsync()).Count());
+                Assert.Equal(Enumerable.Range(1, 10), await db.Reservas.OrderBy(r => r.Id)
+                    .Select(r => r.VehiculoId).ToListAsync());
                 Assert.Empty(await db.Database.GetPendingMigrationsAsync());
                 Assert.False(db.Database.HasPendingModelChanges());
                 Assert.Equal(EstadoReserva.Cancelada, (await db.Reservas.FindAsync(1))!.Estado);

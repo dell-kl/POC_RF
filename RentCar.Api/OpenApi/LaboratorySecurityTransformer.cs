@@ -9,6 +9,9 @@ public sealed class LaboratorySecurityTransformer : IOpenApiDocumentTransformer
     public Task TransformAsync(OpenApiDocument document, OpenApiDocumentTransformerContext context,
         CancellationToken cancellationToken)
     {
+        document.Info.Title = "RentCar — Reservas y vehículos";
+        document.Info.Description = "Consulta, detalle, cancelación y creación de reservas de vehículos registrados; registro de vehículos con datos de arriendo. "
+            + "Usa Authorize con 1 (Ana) o 2 (Luis) para ejecutar las operaciones.";
         document.Components ??= new OpenApiComponents();
         document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
         document.Components.SecuritySchemes[LaboratoryAuthenticationHandler.SchemeName] = new OpenApiSecurityScheme

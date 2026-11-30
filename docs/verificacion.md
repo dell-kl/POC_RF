@@ -1,155 +1,123 @@
-# Resultados de verificación
+# Verificación RF-01 a RF-05 y actualización de AGENT.md
 
-## Actualización: Swagger UI — 29 de noviembre de 2026
+**Fecha:** 29 de noviembre de 2026. Ejecución real mediante Docker Compose.
 
-Se agregó Swagger UI en `http://127.0.0.1:8080/swagger` utilizando el contrato
-OpenAPI existente y autenticación de laboratorio desde **Authorize**.
+## Resultados
 
-Verificación real de esta actualización, mediante Docker Compose:
-
-- `docker compose --profile test config --quiet`: código 0.
-- Compilación Release: 0 errores y 0 advertencias.
-- `docker compose --profile test run --build --rm tests`: código 0;
-  **47 pruebas aprobadas**, duración 14,9755 s.
-- Los cuatro casos nuevos comprueban HTML, JavaScript, CSS, configuración del
-  documento, tres endpoints y esquema API key en `Laboratory`/`Testing`, además
-  de impedir el acceso a la documentación en `Production`/`Development`.
-- Las tres operaciones rechazan solicitudes anónimas y aceptan el encabezado
-  `X-Lab-Client-Id` definido en el contrato para la identidad de prueba.
-- RNF-02: 100/100 respuestas por debajo de 500 ms en cada escenario;
-  p95 de 5,09 ms para listado y 6,53 ms para detalle.
-- `docker compose up --build -d api`: código 0; API actualizada en ejecución.
-- HTTP real: `/swagger` devuelve la página HTML con código 200;
-  `/openapi/v1.json` incluye los tres endpoints y el esquema de seguridad;
-  `/api/reservas` devuelve 401 sin identidad y 200 con `X-Lab-Client-Id: 1`.
-- `git diff --check`: correcto. `AGENT.md`, RF y RNF permanecen sin cambios.
-
-La primera invocación alcanzó el límite de tiempo durante la exportación de
-la imagen, después de compilar correctamente. Se repitió con un tiempo de
-espera mayor y finalizó satisfactoriamente. Todas las dependencias se
-restauraron dentro de Docker.
-
-Los resultados siguientes corresponden a la entrega inicial, anterior a Swagger UI.
-
----
-
-Ejecución real: **28 de noviembre de 2026**, hora local UTC−05:00
-(29 de noviembre en UTC). Toda restauración, generación de migraciones,
-compilación, publicación y ejecución de pruebas se realizó en contenedores.
-No se instalaron dependencias en el host.
-
-## Entorno
-
-- Host: Debian GNU/Linux 13, x86_64, 8 CPU lógicas, aproximadamente 15,37 GiB RAM.
-- Docker Engine: 29.10.1.
-- Compose instalado: v5.6.1, interfaz `docker compose`. La configuración usa
-  características compatibles con Compose v2; esta ejecución no se realizó
-  con un binario v2, que no era el disponible en el host.
-- Contenedor SDK: Ubuntu 24.04, .NET SDK 10.0.403, runtime 10.0.14.
-- ASP.NET Core/EF Core NuGet: 10.0.13; xUnit 2.9.3; adaptador VSTest 3.1.5.
-- Build y pruebas: Release, sin paralelismo de casos.
-
-Imágenes oficiales resueltas durante la ejecución:
-
-```text
-sdk:10.0
-sha256:de4fe90a98845d75910b9769662465c84de1a934665c431279d1382b2bddc02b
-aspnet:10.0
-sha256:de0ee358cdd672f7017a003bed21e9ac9ed48a27c922a59b18175b6e82fa7fee
-```
-
-## Comandos y resultados
-
-| Comando | Resultado |
+| Comprobación | Resultado |
 | --- | --- |
-| `docker compose --profile test config --quiet` | Código 0, configuración válida |
-| `docker compose config --services` | Solo `api` sin activar el perfil test |
-| `docker compose --profile test run --build --rm tests` | Código 0, 43 pruebas aprobadas |
-| `docker compose up --build -d api` | Código 0, publicación y arranque correctos |
-| `docker compose exec -T api id` | Usuario no root: `uid=1654(app) gid=1654(app)` |
-| `docker compose ps` | `api` activo, `127.0.0.1:8080->8080/tcp` |
+| `docker compose --profile test config --quiet` | Código 0 |
+| `docker compose --profile test run --build --rm tests` | Código 0; **97/97 pruebas aprobadas** |
+| Compilación Release de ambos proyectos | **0 errores, 0 advertencias** |
+| `docker compose up --build -d api` | Código 0, publicación y migración correctas |
+| `docker compose restart api` | Código 0; persistencia verificada por HTTP |
+| `docker compose ps` | API activa en 127.0.0.1:8080 |
+| `docker compose exec -T api id` | uid=1654(app), gid=1654(app) |
+| `git diff --check` | Sin errores |
 
-Extracto de la **última** ejecución de pruebas:
+Extracto de pruebas:
 
 ```text
-Build succeeded.
-    0 Warning(s)
-    0 Error(s)
-
 RNF-02 listado: n=100; reservas=10; <500ms=100/100;
-  p95=4.88ms; max=28.08ms; media=4.31ms.
+  p95=12.10ms; max=25.33ms; media=7.91ms.
 RNF-02 detalle: n=100; reservas=10; <500ms=100/100;
-  p95=4.91ms; max=13.51ms; media=4.10ms.
-
+  p95=12.02ms; max=22.82ms; media=6.86ms.
 Test Run Successful.
-Total tests: 43
-     Passed: 43
- Total time: 10.4659 Seconds
+Total tests: 97
+     Passed: 97
+ Total time: 25.0993 Seconds
 ```
 
-### Requerimientos no funcionales
+Las pruebas usan WebApplicationFactory y SQLite real de archivo aislado en tmpfs.
+Las métricas corresponden al pipeline local de TestServer; no son mediciones de
+red ni de capacidad productiva. Metodología en `docs/implementacion.md`.
 
-| Métrica | Resultado observado |
+Evidencia local de esta ejecución:
+`/tmp/opencode/rentcar-vehicles-tests.log` y
+`/tmp/opencode/rentcar-vehicles-publish.log` (archivos temporales de sesión).
+
+## Cobertura de la actualización
+
+- Diez vehículos iniciales completos y relación de cada reserva inicial con su auto.
+- RF-05: registro para ambos clientes, normalización, validación de 19 entradas
+  inválidas, placa duplicada, índice case-insensitive y precio decimal exacto.
+- Registro persistido tras reiniciar y uso de su ID para reservar.
+- RF-04: contrato `vehiculoId`, rechazo de auto inexistente y del antiguo cuerpo
+  basado solo en texto; fechas, propietario, Location y persistencia.
+- SQLite rechaza relaciones inválidas y eliminación de vehículos referenciados.
+- Migración desde InitialCreate con diez reservas iniciales canceladas y dos
+  históricas adicionales: conserva textos, fechas y estados, agrupa el auto
+  histórico y deja metadatos desconocidos en null. `foreign_key_check` sin errores.
+- Dos migraciones aplicadas, ninguna pendiente y snapshot consistente.
+- Cinco operaciones verificadas con identidad ausente, inválida o deshabilitada.
+- Swagger: recursos HTML/JS/CSS, cinco operaciones, registro y respuestas HTTP.
+- Regresión de consultas, cancelación idempotente, aislamiento y RNF-02/RNF-03.
+
+## Verificación HTTP y conservación de datos
+
+Antes de publicar se consultaron ambos clientes: había once reservas, incluidas
+cancelaciones previas en IDs 1, 5 y 11. Después de migrar se verificaron IDs,
+propietarios, textos, fechas y estados de las once reservas.
+
+| Solicitud/comprobación | Resultado real |
 | --- | --- |
-| RNF-01 | 3/3 operaciones rechazan solicitudes anónimas; las tres también rechazan identidades inválidas y el mecanismo deshabilitado |
-| RNF-02 listado | 100/100 solicitudes menores a 500 ms; p95 4,88 ms |
-| RNF-02 detalle | 100/100 solicitudes menores a 500 ms; p95 4,91 ms |
-| RNF-03 | 20/20 cancelaciones exitosas del escenario parametrizado (10 reservas × 2 intentos) conservan el estado en nuevas lecturas y contextos |
+| Swagger y OpenAPI | HTTP 200; RF-05 documentado |
+| Reservas iniciales 1–10 | Conservadas y asociadas a vehículos 1–10 |
+| Reserva histórica 11 | Texto y cancelación conservados; asociada al vehículo histórico 11 |
+| Registrar sin identidad | 401 |
+| Reservar vehículo inexistente | 400 |
+| Registrar placa VRF005 | 201, vehículo ID 12, precio 150000.50 COP/día |
+| Repetir placa como vrf005 | 409 |
+| Reservar vehículo 12 como Ana | 201, reserva ID 12, Confirmada |
+| Consultar reserva 12 como Luis | 404 |
+| Cancelar reserva 12 como Ana | 200, Cancelada |
+| Consultar después de reiniciar | Reserva 12 sigue Cancelada y referencia vehículo 12 |
+| Repetir registro después de reiniciar | 409, placa persistida |
+| Listar después de reiniciar | Ana: 7; Luis: 5; total: 12 reservas |
 
-También pasaron el reinicio del host sobre el mismo archivo, la idempotencia
-de migración/seed, la igualdad entre snapshot y modelo, la independencia entre
-bases de pruebas y la preservación de reservas ajenas.
+**Estado de entrega:** API y Swagger activos. El volumen original se conservó.
+La reserva 12 creada para verificar RF-04/RF-05 queda cancelada; el vehículo 12
+queda registrado. El seed en una base limpia sigue siendo de diez autos y diez
+reservas. Tests no utiliza el volumen de API.
 
-El primer pase funcional aprobó 42 pruebas. La revisión HTTP detectó que
-OpenAPI no describía correctamente los estados como texto; se añadió una prueba
-de contrato. Dos pases intermedios terminaron con código 1 por ese caso
-(42 aprobadas, 1 fallida). Se alinearon las opciones JSON de MVC/OpenAPI y se
-declaró explícitamente el tipo string del esquema. La prueba se conservó y
-el pase final aprobó los 43 casos.
+Los logs muestran la aplicación de AddVehicles y, al reiniciar, ninguna migración
+pendiente. EF emitió su aviso de reconstrucción SQLite (`PRAGMA foreign_keys = 0`
+fuera de transacción); la migración terminó correctamente. Una interrupción en
+ese paso requeriría recuperación manual. También aparecieron avisos de
+DataProtection sobre claves no persistidas/cifradas; el esquema de laboratorio
+no utiliza cookies ni esas claves.
 
-## Verificación sobre la API publicada
+## Archivos creados y modificados
 
-Se realizaron solicitudes HTTP reales a `http://127.0.0.1:8080`, usando curl
-ya disponible en el host:
-
-| Operación | Resultado |
+| Archivos | Actualización |
 | --- | --- |
-| Listar como Ana (`X-Lab-Client-Id: 1`) | HTTP 200, cinco reservas, IDs 1–5 |
-| Listar como Luis (`X-Lab-Client-Id: 2`) | HTTP 200, cinco reservas, IDs 6–10 |
-| Listar sin identidad | HTTP 401, Problem Details |
-| Consultar reserva 6 como Ana | HTTP 404, Problem Details |
-| Cancelar reserva 1 como Ana | HTTP 200, estado `Cancelada` |
-| Recrear el contenedor y consultar reserva 1 | HTTP 200, conserva `Cancelada` |
-| Listar ambos clientes tras recrear | Cinco reservas por cliente, diez en total, sin duplicados |
-| Consultar `/openapi/v1.json` autenticado | HTTP 200, enum string con los cuatro estados correctos |
+| `RentCar.Api/Models/Vehiculo.cs`, `Reserva.cs` | Entidad vehículo y referencia obligatoria |
+| `RentCar.Api/Data/VehiculosIniciales.cs` | Diez autos deterministas con datos de arriendo |
+| `RentCar.Api/Data/RentCarDbContext.cs`, `DatabaseInitializer.cs` | Índices, conversión a centavos, restricciones, relaciones y seed |
+| `RentCar.Api/Migrations/20261129212113_AddVehicles.cs`, diseñador y snapshot | Esquema nuevo y migración conservadora de datos antiguos |
+| `RentCar.Api/Contracts/` | DTO de registro, respuesta y creación de reserva por vehículo existente |
+| `RentCar.Api/Controllers/VehiculosController.cs`, `ReservasController.cs` | RF-05 y actualización de RF-04/respuestas |
+| `RentCar.Api/OpenApi/LaboratorySecurityTransformer.cs` | Descripción de reservas y vehículos |
+| `RentCar.Tests/VehicleTests.cs`, `MigrationTests.cs` | Registro, validaciones, integridad, precio, reinicio y upgrade |
+| `RentCar.Tests/CreationTests.cs`, `AuthenticationTests.cs`, `PersistenceTests.cs`, `ReservationTests.cs`, `SwaggerTests.cs` | Contrato actualizado y cobertura de la quinta operación |
+| `README.md`, `RentCar.Api/RentCar.Api.http`, `docs/implementacion.md`, este informe | Uso, ejemplos, decisiones, supuestos y resultados actuales |
 
-Los logs confirmaron aplicación automática de
-`20261129003429_InitialCreate` sobre `/app/data/rentcar.db` y escucha en
-`http://0.0.0.0:8080`.
+Se mantienen los ajustes de la entrega anterior en Program, configuración,
+Compose y las referencias de pruebas. Dockerfile, solución y proyectos se
+reutilizan. No se instalaron dependencias en el host ni se hicieron commits/pushes.
 
-**Estado de entrega:** la API queda en ejecución. El volumen nombrado
-`rentcar_rentcar-data` se conserva; la reserva 1 permanece cancelada como
-resultado de la comprobación real. No se restableció ni eliminó la base.
-Las pruebas automatizadas siempre usan sus propios datos iniciales.
-
-## Consideraciones
-
-- Las métricas proceden de TestServer/WebApplicationFactory y SQLite de archivo
-  en tmpfs: comprueban el pipeline local, no rendimiento de red ni capacidad
-  productiva. La metodología completa figura en `docs/implementacion.md`.
-- Los logs de ejecución incluyen avisos del framework sobre claves DataProtection
-  no persistidas/cifradas. El esquema de laboratorio no utiliza cookies, sesiones
-  ni datos protegidos por esas claves; la persistencia de reservas usa SQLite.
-  También aparece el aviso informativo de precedencia de `ASPNETCORE_URLS`
-  sobre `HTTP_PORTS`; ambos señalan el puerto 8080.
-- No hay fallos de pruebas pendientes ni bloqueos para ejecutar la POC.
-
-## Integridad de las instrucciones y requisitos
-
-Los hashes SHA-256 registrados antes y después coinciden:
+Los hashes de requisitos coinciden con los tomados antes de la actualización
+(sus cambios previos del usuario se preservan):
 
 ```text
-dc6d65858a06236b6e30863ef1313f99d1c1595413cb2846f80770b60d5cb151  AGENT.md
-fa6416cd5104a0a52842c87be1abd6f2036127a2f623a3232b08c8ed500734f6  docs/requisitos/RF.md
-76969687de8952ff76dd4862fc6801424048c60fa81ed41a03a59a089013b1cc  docs/requisitos/RNF.md
+ec651e6b6db78d075da310a1224248c0f0c610067a4b96911ad4745326e316d9  AGENT.md
+5732e13a7ef71ab10a82139e55df652e5b8bc9156e810caf54664f142738e64a  docs/requisitos/RF.md
+fcccfbfc800bd176e8f2c20ac8ef6c4e44945b31bdf480057e5647c75ec20d50  docs/requisitos/RNF.md
 ```
+
+## Supuestos pendientes de definición
+
+Moneda COP y límites de campos son decisiones documentadas para el laboratorio.
+Disponibilidad/solapamientos, autenticación de producción y reglas adicionales
+de cancelación requieren especificación. Los metadatos históricos desconocidos
+permanecen en null. No hay errores de compilación ni pruebas fallidas pendientes.

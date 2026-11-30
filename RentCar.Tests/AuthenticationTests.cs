@@ -9,7 +9,9 @@ public sealed class AuthenticationTests
     {
         { "GET", "/api/reservas" },
         { "GET", "/api/reservas/1" },
-        { "POST", "/api/reservas/1/cancelacion" }
+        { "POST", "/api/reservas/1/cancelacion" },
+        { "POST", "/api/reservas" },
+        { "POST", "/api/vehiculos" }
     };
 
     [Theory]

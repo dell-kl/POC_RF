@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using RentCar.Api.Controllers;
+using RentCar.Api.Contracts;
 using RentCar.Api.Data;
 using RentCar.Api.Models;
 
@@ -64,6 +64,7 @@ public sealed class ReservationTests
         var detail = await response.Content.ReadFromJsonAsync<JsonElement>();
 
         Assert.Equal(id, detail.GetProperty("id").GetInt32());
+        Assert.Equal(id, detail.GetProperty("vehiculoId").GetInt32());
         Assert.Equal(1, detail.GetProperty("clienteId").GetInt32());
         Assert.Equal($"Vehículo de prueba {id:00}", detail.GetProperty("vehiculo").GetString());
         Assert.Equal(new DateOnly(2026, 11, 1).AddDays(id).ToString("yyyy-MM-dd"),

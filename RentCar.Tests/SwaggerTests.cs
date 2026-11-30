@@ -37,7 +37,15 @@ public sealed class SwaggerTests
         Assert.Empty(requirement.GetProperty(LaboratoryAuthenticationHandler.SchemeName).EnumerateArray());
 
         var paths = contract.GetProperty("paths");
-        Assert.Equal(3, paths.EnumerateObject().Count());
+        Assert.Equal(4, paths.EnumerateObject().Count());
+        var registration = paths.GetProperty("/api/vehiculos").GetProperty("post");
+        foreach (var status in new[] { "201", "400", "401", "409" })
+            Assert.True(registration.GetProperty("responses").TryGetProperty(status, out _));
+        var creation = paths.GetProperty("/api/reservas").GetProperty("post");
+        Assert.True(creation.GetProperty("requestBody").GetProperty("required").GetBoolean());
+        Assert.True(creation.GetProperty("responses").TryGetProperty("201", out _));
+        Assert.True(creation.GetProperty("responses").TryGetProperty("400", out _));
+        Assert.True(creation.GetProperty("responses").TryGetProperty("401", out _));
         foreach (var operation in AuthenticationTests.Operations)
         {
             var method = (string)operation[0];
@@ -52,8 +60,21 @@ public sealed class SwaggerTests
             // Emula el encabezado que Swagger UI obtiene del esquema API key y de Authorize.
             using var authorizedRequest = new HttpRequestMessage(new HttpMethod(method), path);
             authorizedRequest.Headers.Add(scheme.GetProperty("name").GetString()!, "1");
+            var isCreation = method == "POST" && path == "/api/reservas";
+            if (isCreation)
+                authorizedRequest.Content = JsonContent.Create(new
+                {
+                    vehiculoId = 1, fechaInicio = "2027-01-10", fechaFin = "2027-01-12"
+                });
+            var isRegistration = path == "/api/vehiculos";
+            if (isRegistration)
+                authorizedRequest.Content = JsonContent.Create(new
+                {
+                    placa = "SWG123", marca = "Toyota", modelo = "Corolla", color = "Blanco",
+                    anio = 2024, precioPorDia = 150000m
+                });
             using var authorized = await client.SendAsync(authorizedRequest);
-            Assert.Equal(HttpStatusCode.OK, authorized.StatusCode);
+            Assert.Equal(isCreation || isRegistration ? HttpStatusCode.Created : HttpStatusCode.OK, authorized.StatusCode);
         }
     }
 

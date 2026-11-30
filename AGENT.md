@@ -37,7 +37,7 @@ Los RF y RNF determinan el comportamiento esperado. No modifiques estos document
 - Utiliza SQLite como base de datos embebida en la aplicación. No crees un servicio de base de datos separado en Docker Compose.
 - Configura la cadena de conexión mediante configuración de la aplicación y variables de entorno. La base de datos de la API debe almacenarse en `/app/data/rentcar.db` dentro del contenedor.
 - Gestiona el esquema mediante migraciones de EF Core e inicializa la base de datos automáticamente al iniciar la aplicación en el entorno de laboratorio.
-- Crea datos iniciales de manera idempotente: al menos dos clientes y diez reservas, incluyendo los estados definidos en RF.md.
+- Crea datos iniciales de manera idempotente: al menos dos clientes y diez reservas y 10 autos para esas reservas, incluyendo los estados definidos en RF.md.
 
 
 ## 5. Ejecución mediante Docker

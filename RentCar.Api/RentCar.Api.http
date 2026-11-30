@@ -1,37 +1,88 @@
 @host = http://127.0.0.1:8080
 @cliente = 1
+# Usa 1–10 del seed o sustituye por el ID del vehículo registrado.
+@vehiculo = 1
+# Sustituye por el ID devuelto al crear una reserva.
+@reserva = 11
 
-### RF-01: cinco reservas de Ana (Luis: cliente 2, reservas 6 a 10)
+### RF-05: registrar vehículo (201; repetir placa produce 409)
+POST {{host}}/api/vehiculos
+X-Lab-Client-Id: {{cliente}}
+Content-Type: application/json
+
+{
+  "placa": "ABC123",
+  "marca": "Toyota",
+  "modelo": "Corolla",
+  "color": "Blanco",
+  "anio": 2024,
+  "precioPorDia": 150000.50
+}
+
+### RF-04: reservar vehículo existente (201 + Location)
+POST {{host}}/api/reservas
+X-Lab-Client-Id: {{cliente}}
+Content-Type: application/json
+
+{
+  "vehiculoId": {{vehiculo}},
+  "fechaInicio": "2027-01-10",
+  "fechaFin": "2027-01-13"
+}
+
+### RF-01: mis reservas
 GET {{host}}/api/reservas
 X-Lab-Client-Id: {{cliente}}
-Accept: application/json
 
-### RF-02: detalle de una reserva propia
-GET {{host}}/api/reservas/1
-X-Lab-Client-Id: {{cliente}}
-Accept: application/json
-
-### RF-03: cancelar (200, también si ya estaba cancelada)
-POST {{host}}/api/reservas/1/cancelacion
+### RF-02: detalle propio
+GET {{host}}/api/reservas/{{reserva}}
 X-Lab-Client-Id: {{cliente}}
 
-### RNF-03: comprobar el estado persistido
-GET {{host}}/api/reservas/1
+### RF-03: cancelar (repetir es idempotente)
+POST {{host}}/api/reservas/{{reserva}}/cancelacion
 X-Lab-Client-Id: {{cliente}}
+
+### RNF-03: estado persistido
+GET {{host}}/api/reservas/{{reserva}}
+X-Lab-Client-Id: {{cliente}}
+
+### Fechas inválidas (400)
+POST {{host}}/api/reservas
+X-Lab-Client-Id: {{cliente}}
+Content-Type: application/json
+
+{
+  "vehiculoId": {{vehiculo}},
+  "fechaInicio": "2027-01-13",
+  "fechaFin": "2027-01-10"
+}
+
+### Vehículo inexistente (400)
+POST {{host}}/api/reservas
+X-Lab-Client-Id: {{cliente}}
+Content-Type: application/json
+
+{
+  "vehiculoId": 999999,
+  "fechaInicio": "2027-01-10",
+  "fechaFin": "2027-01-13"
+}
 
 ### RNF-01: sin identidad (401)
 GET {{host}}/api/reservas
 
-### Reserva de otro cliente (404)
+### Registro sin identidad (401)
+POST {{host}}/api/vehiculos
+Content-Type: application/json
+
+{}
+
+### Reserva ajena (404)
 GET {{host}}/api/reservas/6
 X-Lab-Client-Id: 1
 
-### Reserva inexistente (404)
-POST {{host}}/api/reservas/999/cancelacion
-X-Lab-Client-Id: {{cliente}}
-
-### Contrato OpenAPI en laboratorio (acceso público a documentación)
+### Documento OpenAPI
 GET {{host}}/openapi/v1.json
 
-### Interfaz Swagger UI (abrir también en el navegador)
-GET {{host}}/swagger/index.html
+### Swagger UI (abrir en navegador)
+GET {{host}}/swagger

@@ -10,14 +10,17 @@ public static class DatabaseInitializer
         await db.Database.MigrateAsync(cancellationToken);
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
 
-        var clientIds = await db.Clientes.Select(client => client.Id).ToListAsync(cancellationToken);
+        var clientIds = await db.Clientes.Where(client => client.Id == 1 || client.Id == 2)
+            .Select(client => client.Id).ToListAsync(cancellationToken);
         if (!clientIds.Contains(1))
             db.Clientes.Add(new Cliente { Id = 1, Nombre = "Ana Laboratorio" });
         if (!clientIds.Contains(2))
             db.Clientes.Add(new Cliente { Id = 2, Nombre = "Luis Laboratorio" });
         await db.SaveChangesAsync(cancellationToken);
 
-        var reservationIds = await db.Reservas.Select(reserva => reserva.Id).ToListAsync(cancellationToken);
+        // Leer solo los IDs del seed; las reservas creadas por RF-04 se conservan intactas.
+        var reservationIds = await db.Reservas.Where(reserva => reserva.Id >= 1 && reserva.Id <= 10)
+            .Select(reserva => reserva.Id).ToListAsync(cancellationToken);
         EstadoReserva[] states =
         [
             EstadoReserva.Confirmada, EstadoReserva.EnCurso, EstadoReserva.Completada,
@@ -32,6 +35,7 @@ public static class DatabaseInitializer
             {
                 Id = id,
                 ClienteId = id <= 5 ? 1 : 2,
+                VehiculoId = id,
                 Vehiculo = $"Vehículo de prueba {id:00}",
                 FechaInicio = start,
                 FechaFin = start.AddDays(3),

@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Net.Http.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using RentCar.Api.Controllers;
+using RentCar.Api.Contracts;
 using RentCar.Api.Data;
 using Xunit.Abstractions;
 

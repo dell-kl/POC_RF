@@ -22,8 +22,16 @@ Para esta iniciativa se consideran reservas previamente registradas e identidade
  | RF-04| CAP-01 | El sistema debe permitir al cliente reservar su vehiculo | Cliente | 
 
 
+- **CAP-02 - Registro Vehiculo:** : Registro de los vehiculos que seran usados para las reservas
+
+| **RF** | **CAP** | **DESCRIPCIÓN** | **ACTOR** | **OBSERVACIÓN** |
+| ------ | ------- | --------------- | --------- | --------------- |
+| RF-05 | CAP-02 | El sistema debe permitir registrar el vehiculo con sus datos de arriendo. | Cliente | Los datos de arriendo/reserva pueden ser precio, marca, color, etc. Ingresar unos mas de ejemplo.|
+
+
 ## Restricciones de alcance
 
 - Los clientes y las reservas se encuentran registrados previamente.
 - No se contempla el registro de clientes.
-- No se contempla la gestión de vehículos, pagos, reembolsos ni notificaciones.
+- Los vehiculos se encuentran registrados previamente para las reservas.
+- No se contempla la gestión de pagos, reembolsos ni notificaciones.

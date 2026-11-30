@@ -32,10 +32,12 @@ builder.Services.AddAuthentication(LaboratoryAuthenticationHandler.SchemeName)
         LaboratoryAuthenticationHandler>(LaboratoryAuthenticationHandler.SchemeName, _ => { });
 builder.Services.AddAuthorization(options =>
 {
-    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+    var clientPolicy = new AuthorizationPolicyBuilder()
         .RequireAuthenticatedUser()
         .RequireClaim(System.Security.Claims.ClaimTypes.NameIdentifier)
         .Build();
+    options.DefaultPolicy = clientPolicy;
+    options.FallbackPolicy = clientPolicy;
 });
 
 var app = builder.Build();

@@ -5,7 +5,7 @@ services:
       target: api
     environment:
       ASPNETCORE_ENVIRONMENT: Laboratory
-      ASPNETCORE_URLS: http://0.0.0.0:8080
+      ASPNETCORE_HTTP_PORTS: "8080"
       ConnectionStrings__RentCar: Data Source=/app/data/rentcar.db
       LaboratoryAuthentication__Enabled: "true"
     ports:
