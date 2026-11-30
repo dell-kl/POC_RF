@@ -1,0 +1,16 @@
+
+$ docker compose -p poc-rf-e2e-20261129223614 restart api
+ Container poc-rf-e2e-20261129223614-api-1 Restarting 
+ Container poc-rf-e2e-20261129223614-api-1 Started 
+
+$ docker compose -p poc-rf-e2e-20261129223614 stop api
+ Container poc-rf-e2e-20261129223614-api-1 Stopping 
+ Container poc-rf-e2e-20261129223614-api-1 Stopped 
+
+$ docker compose -p poc-rf-e2e-20261129223614 cp api:/app/data/. docs\e2e\evidence\database
+ poc-rf-e2e-20261129223614-api-1 Copying poc-rf-e2e-20261129223614-api-1:/app/data/. to docs\e2e\evidence\database
+ poc-rf-e2e-20261129223614-api-1 Copied poc-rf-e2e-20261129223614-api-1:/app/data/. to docs\e2e\evidence\database
+
+$ docker compose -p poc-rf-e2e-20261129223614 start api
+ Container poc-rf-e2e-20261129223614-api-1 Starting 
+ Container poc-rf-e2e-20261129223614-api-1 Started 

@@ -1,0 +1,128 @@
+{
+  "startedUtc": "2026-11-30T03:36:43.625390+00:00",
+  "finishedUtc": "2026-11-30T03:36:55.474569+00:00",
+  "project": "poc-rf-e2e-20261129223614",
+  "base": "http://127.0.0.1:8080",
+  "cases": [
+    {
+      "id": "CTRL-01",
+      "title": "Consulta anonima",
+      "expected": "401",
+      "observed": "401",
+      "verdict": "PASS",
+      "kind": "control"
+    },
+    {
+      "id": "CTRL-02",
+      "title": "Leer reserva ajena",
+      "expected": "404",
+      "observed": "404",
+      "verdict": "PASS",
+      "kind": "control"
+    },
+    {
+      "id": "CTRL-03",
+      "title": "Cancelar reserva ajena",
+      "expected": "404 y estado Confirmada",
+      "observed": "404; Confirmada",
+      "verdict": "PASS",
+      "kind": "control"
+    },
+    {
+      "id": "CTRL-04",
+      "title": "Vehiculo inexistente",
+      "expected": "400",
+      "observed": "400",
+      "verdict": "PASS",
+      "kind": "control"
+    },
+    {
+      "id": "CTRL-05",
+      "title": "Fechas invertidas",
+      "expected": "400",
+      "observed": "400",
+      "verdict": "PASS",
+      "kind": "control"
+    },
+    {
+      "id": "BUG-01",
+      "title": "Dos clientes, mismo vehiculo y fechas",
+      "expected": "Primera 201; segunda 409 (regla propuesta)",
+      "observed": "201, 201; reservas 11, 12",
+      "verdict": "FAIL",
+      "kind": "regla propuesta"
+    },
+    {
+      "id": "BUG-02",
+      "title": "Repeticion del mismo cliente",
+      "expected": "409 o reutilizar reserva (regla propuesta)",
+      "observed": "201; reserva 13",
+      "verdict": "FAIL",
+      "kind": "regla propuesta"
+    },
+    {
+      "id": "BUG-03",
+      "title": "Solapamiento parcial",
+      "expected": "409 (regla propuesta)",
+      "observed": "201",
+      "verdict": "FAIL",
+      "kind": "regla propuesta"
+    },
+    {
+      "id": "BUG-04",
+      "title": "Solicitudes concurrentes para mismo vehiculo",
+      "expected": "Una 201 y una 409 (regla propuesta)",
+      "observed": "[201, 201]",
+      "verdict": "FAIL",
+      "kind": "regla propuesta"
+    },
+    {
+      "id": "BUG-05",
+      "title": "Cancelar reserva completada",
+      "expected": "409; conservar Completada (regla propuesta)",
+      "observed": "Completada -> Cancelada; HTTP 200",
+      "verdict": "FAIL",
+      "kind": "regla propuesta"
+    },
+    {
+      "id": "BUG-06",
+      "title": "Cancelar alquiler en curso por flujo normal",
+      "expected": "409; proceso de devolucion separado (regla propuesta)",
+      "observed": "En curso -> Cancelada; HTTP 200",
+      "verdict": "FAIL",
+      "kind": "regla propuesta"
+    },
+    {
+      "id": "BUG-07",
+      "title": "Reserva nueva en el pasado",
+      "expected": "400 (regla propuesta)",
+      "observed": "201",
+      "verdict": "FAIL",
+      "kind": "regla propuesta"
+    },
+    {
+      "id": "CTRL-06",
+      "title": "Cancelacion idempotente",
+      "expected": "200, 200 y mismo detalle",
+      "observed": "200, 200",
+      "verdict": "PASS",
+      "kind": "control"
+    },
+    {
+      "id": "CTRL-07",
+      "title": "Persistencia despues del reinicio",
+      "expected": "Duplicado y cancelacion conservados",
+      "observed": "Confirmada; reserva 3 Cancelada",
+      "verdict": "PASS",
+      "kind": "evidencia de persistencia"
+    },
+    {
+      "id": "DB-01",
+      "title": "Solapamientos activos persistidos en SQLite",
+      "expected": "Ninguno (regla propuesta)",
+      "observed": "4 pares solapados",
+      "verdict": "FAIL",
+      "kind": "regla propuesta"
+    }
+  ]
+}

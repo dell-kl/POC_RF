@@ -1,0 +1,763 @@
+[
+  {
+    "utc": "2026-11-30T03:36:47.092042+00:00",
+    "method": "GET",
+    "path": "/api/reservas",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 01",
+        "fechaInicio": "2026-11-02",
+        "fechaFin": "2026-11-05",
+        "estado": "Confirmada",
+        "vehiculoId": 1
+      },
+      {
+        "id": 2,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 02",
+        "fechaInicio": "2026-11-03",
+        "fechaFin": "2026-11-06",
+        "estado": "En curso",
+        "vehiculoId": 2
+      },
+      {
+        "id": 3,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 03",
+        "fechaInicio": "2026-11-04",
+        "fechaFin": "2026-11-07",
+        "estado": "Completada",
+        "vehiculoId": 3
+      },
+      {
+        "id": 4,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 04",
+        "fechaInicio": "2026-11-05",
+        "fechaFin": "2026-11-08",
+        "estado": "Cancelada",
+        "vehiculoId": 4
+      },
+      {
+        "id": 5,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 05",
+        "fechaInicio": "2026-11-06",
+        "fechaFin": "2026-11-09",
+        "estado": "Confirmada",
+        "vehiculoId": 5
+      }
+    ],
+    "milliseconds": 343.694
+  },
+  {
+    "utc": "2026-11-30T03:36:47.176246+00:00",
+    "method": "GET",
+    "path": "/api/reservas",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 01",
+        "fechaInicio": "2026-11-02",
+        "fechaFin": "2026-11-05",
+        "estado": "Confirmada",
+        "vehiculoId": 1
+      },
+      {
+        "id": 2,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 02",
+        "fechaInicio": "2026-11-03",
+        "fechaFin": "2026-11-06",
+        "estado": "En curso",
+        "vehiculoId": 2
+      },
+      {
+        "id": 3,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 03",
+        "fechaInicio": "2026-11-04",
+        "fechaFin": "2026-11-07",
+        "estado": "Completada",
+        "vehiculoId": 3
+      },
+      {
+        "id": 4,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 04",
+        "fechaInicio": "2026-11-05",
+        "fechaFin": "2026-11-08",
+        "estado": "Cancelada",
+        "vehiculoId": 4
+      },
+      {
+        "id": 5,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 05",
+        "fechaInicio": "2026-11-06",
+        "fechaFin": "2026-11-09",
+        "estado": "Confirmada",
+        "vehiculoId": 5
+      }
+    ],
+    "milliseconds": 84.084
+  },
+  {
+    "utc": "2026-11-30T03:36:47.195069+00:00",
+    "method": "GET",
+    "path": "/api/reservas",
+    "client": 2,
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 6,
+        "clienteId": 2,
+        "vehiculo": "Vehículo de prueba 06",
+        "fechaInicio": "2026-11-07",
+        "fechaFin": "2026-11-10",
+        "estado": "Confirmada",
+        "vehiculoId": 6
+      },
+      {
+        "id": 7,
+        "clienteId": 2,
+        "vehiculo": "Vehículo de prueba 07",
+        "fechaInicio": "2026-11-08",
+        "fechaFin": "2026-11-11",
+        "estado": "En curso",
+        "vehiculoId": 7
+      },
+      {
+        "id": 8,
+        "clienteId": 2,
+        "vehiculo": "Vehículo de prueba 08",
+        "fechaInicio": "2026-11-09",
+        "fechaFin": "2026-11-12",
+        "estado": "Completada",
+        "vehiculoId": 8
+      },
+      {
+        "id": 9,
+        "clienteId": 2,
+        "vehiculo": "Vehículo de prueba 09",
+        "fechaInicio": "2026-11-10",
+        "fechaFin": "2026-11-13",
+        "estado": "Cancelada",
+        "vehiculoId": 9
+      },
+      {
+        "id": 10,
+        "clienteId": 2,
+        "vehiculo": "Vehículo de prueba 10",
+        "fechaInicio": "2026-11-11",
+        "fechaFin": "2026-11-14",
+        "estado": "Confirmada",
+        "vehiculoId": 10
+      }
+    ],
+    "milliseconds": 18.624
+  },
+  {
+    "utc": "2026-11-30T03:36:47.234582+00:00",
+    "method": "GET",
+    "path": "/api/reservas",
+    "client": null,
+    "request": null,
+    "status": 401,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+      "title": "Unauthorized",
+      "status": 401,
+      "traceId": "00-8743c99fc9e485822a737abb70a8a227-8ecf7eefb4f80c3c-00"
+    },
+    "milliseconds": 39.407
+  },
+  {
+    "utc": "2026-11-30T03:36:47.297671+00:00",
+    "method": "GET",
+    "path": "/api/reservas/6",
+    "client": 1,
+    "request": null,
+    "status": 404,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+      "title": "Not Found",
+      "status": 404,
+      "traceId": "00-cbf193aed7d3bff1f6fa99d89e852e16-cb9db749a175cd1b-00"
+    },
+    "milliseconds": 62.788
+  },
+  {
+    "utc": "2026-11-30T03:36:47.370388+00:00",
+    "method": "POST",
+    "path": "/api/reservas/6/cancelacion",
+    "client": 1,
+    "request": null,
+    "status": 404,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+      "title": "Not Found",
+      "status": 404,
+      "traceId": "00-cd8d4c97a5a6ce79c75f2e5d40b00eba-f8dee892fc3299d2-00"
+    },
+    "milliseconds": 72.521
+  },
+  {
+    "utc": "2026-11-30T03:36:47.379810+00:00",
+    "method": "GET",
+    "path": "/api/reservas/6",
+    "client": 2,
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 6,
+      "clienteId": 2,
+      "vehiculo": "Vehículo de prueba 06",
+      "fechaInicio": "2026-11-07",
+      "fechaFin": "2026-11-10",
+      "estado": "Confirmada",
+      "vehiculoId": 6
+    },
+    "milliseconds": 9.338
+  },
+  {
+    "utc": "2026-11-30T03:36:47.581426+00:00",
+    "method": "POST",
+    "path": "/api/reservas",
+    "client": 1,
+    "request": {
+      "vehiculoId": 999999,
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15"
+    },
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "VehiculoId": [
+          "El vehículo indicado no está registrado."
+        ]
+      },
+      "traceId": "00-b515a093e99cc0918f5e8cc0d05f83a4-ab26a8e89734f974-00"
+    },
+    "milliseconds": 201.434
+  },
+  {
+    "utc": "2026-11-30T03:36:47.599213+00:00",
+    "method": "POST",
+    "path": "/api/reservas",
+    "client": 1,
+    "request": {
+      "vehiculoId": 1,
+      "fechaInicio": "2027-06-15",
+      "fechaFin": "2027-06-10"
+    },
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "FechaFin": [
+          "La fecha de fin debe ser igual o posterior a la de inicio."
+        ]
+      },
+      "traceId": "00-4760a10bcf8badd2e5131bdfeef7abde-4e294600719fe238-00"
+    },
+    "milliseconds": 17.586
+  },
+  {
+    "utc": "2026-11-30T03:36:47.706391+00:00",
+    "method": "POST",
+    "path": "/api/reservas",
+    "client": 1,
+    "request": {
+      "vehiculoId": 1,
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15"
+    },
+    "status": 201,
+    "response": {
+      "id": 11,
+      "clienteId": 1,
+      "vehiculo": "Toyota Corolla (LAB001)",
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15",
+      "estado": "Confirmada",
+      "vehiculoId": 1
+    },
+    "milliseconds": 107.034
+  },
+  {
+    "utc": "2026-11-30T03:36:47.724575+00:00",
+    "method": "POST",
+    "path": "/api/reservas",
+    "client": 2,
+    "request": {
+      "vehiculoId": 1,
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15"
+    },
+    "status": 201,
+    "response": {
+      "id": 12,
+      "clienteId": 2,
+      "vehiculo": "Toyota Corolla (LAB001)",
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15",
+      "estado": "Confirmada",
+      "vehiculoId": 1
+    },
+    "milliseconds": 18.055
+  },
+  {
+    "utc": "2026-11-30T03:36:47.742171+00:00",
+    "method": "POST",
+    "path": "/api/reservas",
+    "client": 1,
+    "request": {
+      "vehiculoId": 1,
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15"
+    },
+    "status": 201,
+    "response": {
+      "id": 13,
+      "clienteId": 1,
+      "vehiculo": "Toyota Corolla (LAB001)",
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15",
+      "estado": "Confirmada",
+      "vehiculoId": 1
+    },
+    "milliseconds": 17.373
+  },
+  {
+    "utc": "2026-11-30T03:36:47.761567+00:00",
+    "method": "POST",
+    "path": "/api/reservas",
+    "client": 2,
+    "request": {
+      "vehiculoId": 1,
+      "fechaInicio": "2027-06-14",
+      "fechaFin": "2027-06-18"
+    },
+    "status": 201,
+    "response": {
+      "id": 14,
+      "clienteId": 2,
+      "vehiculo": "Toyota Corolla (LAB001)",
+      "fechaInicio": "2027-06-14",
+      "fechaFin": "2027-06-18",
+      "estado": "Confirmada",
+      "vehiculoId": 1
+    },
+    "milliseconds": 18.996
+  },
+  {
+    "utc": "2026-11-30T03:36:47.862639+00:00",
+    "method": "POST",
+    "path": "/api/reservas",
+    "client": 2,
+    "request": {
+      "vehiculoId": 2,
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15"
+    },
+    "status": 201,
+    "response": {
+      "id": 15,
+      "clienteId": 2,
+      "vehiculo": "Renault Logan (LAB002)",
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15",
+      "estado": "Confirmada",
+      "vehiculoId": 2
+    },
+    "milliseconds": 16.519
+  },
+  {
+    "utc": "2026-11-30T03:36:48.016256+00:00",
+    "method": "POST",
+    "path": "/api/reservas",
+    "client": 1,
+    "request": {
+      "vehiculoId": 2,
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15"
+    },
+    "status": 201,
+    "response": {
+      "id": 16,
+      "clienteId": 1,
+      "vehiculo": "Renault Logan (LAB002)",
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15",
+      "estado": "Confirmada",
+      "vehiculoId": 2
+    },
+    "milliseconds": 169.38
+  },
+  {
+    "utc": "2026-11-30T03:36:48.026977+00:00",
+    "method": "GET",
+    "path": "/api/reservas/3",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 3,
+      "clienteId": 1,
+      "vehiculo": "Vehículo de prueba 03",
+      "fechaInicio": "2026-11-04",
+      "fechaFin": "2026-11-07",
+      "estado": "Completada",
+      "vehiculoId": 3
+    },
+    "milliseconds": 9.448
+  },
+  {
+    "utc": "2026-11-30T03:36:48.042326+00:00",
+    "method": "POST",
+    "path": "/api/reservas/3/cancelacion",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 3,
+      "clienteId": 1,
+      "vehiculo": "Vehículo de prueba 03",
+      "fechaInicio": "2026-11-04",
+      "fechaFin": "2026-11-07",
+      "estado": "Cancelada",
+      "vehiculoId": 3
+    },
+    "milliseconds": 15.248
+  },
+  {
+    "utc": "2026-11-30T03:36:48.050799+00:00",
+    "method": "GET",
+    "path": "/api/reservas/2",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 2,
+      "clienteId": 1,
+      "vehiculo": "Vehículo de prueba 02",
+      "fechaInicio": "2026-11-03",
+      "fechaFin": "2026-11-06",
+      "estado": "En curso",
+      "vehiculoId": 2
+    },
+    "milliseconds": 8.25
+  },
+  {
+    "utc": "2026-11-30T03:36:48.063724+00:00",
+    "method": "POST",
+    "path": "/api/reservas/2/cancelacion",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 2,
+      "clienteId": 1,
+      "vehiculo": "Vehículo de prueba 02",
+      "fechaInicio": "2026-11-03",
+      "fechaFin": "2026-11-06",
+      "estado": "Cancelada",
+      "vehiculoId": 2
+    },
+    "milliseconds": 12.825
+  },
+  {
+    "utc": "2026-11-30T03:36:48.078044+00:00",
+    "method": "POST",
+    "path": "/api/reservas",
+    "client": 1,
+    "request": {
+      "vehiculoId": 3,
+      "fechaInicio": "2020-01-01",
+      "fechaFin": "2020-01-03"
+    },
+    "status": 201,
+    "response": {
+      "id": 17,
+      "clienteId": 1,
+      "vehiculo": "Chevrolet Onix (LAB003)",
+      "fechaInicio": "2020-01-01",
+      "fechaFin": "2020-01-03",
+      "estado": "Confirmada",
+      "vehiculoId": 3
+    },
+    "milliseconds": 14.115
+  },
+  {
+    "utc": "2026-11-30T03:36:48.093490+00:00",
+    "method": "POST",
+    "path": "/api/reservas/11/cancelacion",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 11,
+      "clienteId": 1,
+      "vehiculo": "Toyota Corolla (LAB001)",
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15",
+      "estado": "Cancelada",
+      "vehiculoId": 1
+    },
+    "milliseconds": 15.28
+  },
+  {
+    "utc": "2026-11-30T03:36:48.103859+00:00",
+    "method": "POST",
+    "path": "/api/reservas/11/cancelacion",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 11,
+      "clienteId": 1,
+      "vehiculo": "Toyota Corolla (LAB001)",
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15",
+      "estado": "Cancelada",
+      "vehiculoId": 1
+    },
+    "milliseconds": 10.341
+  },
+  {
+    "utc": "2026-11-30T03:36:51.473858+00:00",
+    "method": "GET",
+    "path": "/api/reservas",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 01",
+        "fechaInicio": "2026-11-02",
+        "fechaFin": "2026-11-05",
+        "estado": "Confirmada",
+        "vehiculoId": 1
+      },
+      {
+        "id": 2,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 02",
+        "fechaInicio": "2026-11-03",
+        "fechaFin": "2026-11-06",
+        "estado": "Cancelada",
+        "vehiculoId": 2
+      },
+      {
+        "id": 3,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 03",
+        "fechaInicio": "2026-11-04",
+        "fechaFin": "2026-11-07",
+        "estado": "Cancelada",
+        "vehiculoId": 3
+      },
+      {
+        "id": 4,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 04",
+        "fechaInicio": "2026-11-05",
+        "fechaFin": "2026-11-08",
+        "estado": "Cancelada",
+        "vehiculoId": 4
+      },
+      {
+        "id": 5,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 05",
+        "fechaInicio": "2026-11-06",
+        "fechaFin": "2026-11-09",
+        "estado": "Confirmada",
+        "vehiculoId": 5
+      },
+      {
+        "id": 11,
+        "clienteId": 1,
+        "vehiculo": "Toyota Corolla (LAB001)",
+        "fechaInicio": "2027-06-10",
+        "fechaFin": "2027-06-15",
+        "estado": "Cancelada",
+        "vehiculoId": 1
+      },
+      {
+        "id": 13,
+        "clienteId": 1,
+        "vehiculo": "Toyota Corolla (LAB001)",
+        "fechaInicio": "2027-06-10",
+        "fechaFin": "2027-06-15",
+        "estado": "Confirmada",
+        "vehiculoId": 1
+      },
+      {
+        "id": 16,
+        "clienteId": 1,
+        "vehiculo": "Renault Logan (LAB002)",
+        "fechaInicio": "2027-06-10",
+        "fechaFin": "2027-06-15",
+        "estado": "Confirmada",
+        "vehiculoId": 2
+      },
+      {
+        "id": 17,
+        "clienteId": 1,
+        "vehiculo": "Chevrolet Onix (LAB003)",
+        "fechaInicio": "2020-01-01",
+        "fechaFin": "2020-01-03",
+        "estado": "Confirmada",
+        "vehiculoId": 3
+      }
+    ],
+    "milliseconds": 297.596
+  },
+  {
+    "utc": "2026-11-30T03:36:51.579930+00:00",
+    "method": "GET",
+    "path": "/api/reservas/12",
+    "client": 2,
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 12,
+      "clienteId": 2,
+      "vehiculo": "Toyota Corolla (LAB001)",
+      "fechaInicio": "2027-06-10",
+      "fechaFin": "2027-06-15",
+      "estado": "Confirmada",
+      "vehiculoId": 1
+    },
+    "milliseconds": 105.957
+  },
+  {
+    "utc": "2026-11-30T03:36:51.601031+00:00",
+    "method": "GET",
+    "path": "/api/reservas/3",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 3,
+      "clienteId": 1,
+      "vehiculo": "Vehículo de prueba 03",
+      "fechaInicio": "2026-11-04",
+      "fechaFin": "2026-11-07",
+      "estado": "Cancelada",
+      "vehiculoId": 3
+    },
+    "milliseconds": 21.013
+  },
+  {
+    "utc": "2026-11-30T03:36:55.472666+00:00",
+    "method": "GET",
+    "path": "/api/reservas",
+    "client": 1,
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 01",
+        "fechaInicio": "2026-11-02",
+        "fechaFin": "2026-11-05",
+        "estado": "Confirmada",
+        "vehiculoId": 1
+      },
+      {
+        "id": 2,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 02",
+        "fechaInicio": "2026-11-03",
+        "fechaFin": "2026-11-06",
+        "estado": "Cancelada",
+        "vehiculoId": 2
+      },
+      {
+        "id": 3,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 03",
+        "fechaInicio": "2026-11-04",
+        "fechaFin": "2026-11-07",
+        "estado": "Cancelada",
+        "vehiculoId": 3
+      },
+      {
+        "id": 4,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 04",
+        "fechaInicio": "2026-11-05",
+        "fechaFin": "2026-11-08",
+        "estado": "Cancelada",
+        "vehiculoId": 4
+      },
+      {
+        "id": 5,
+        "clienteId": 1,
+        "vehiculo": "Vehículo de prueba 05",
+        "fechaInicio": "2026-11-06",
+        "fechaFin": "2026-11-09",
+        "estado": "Confirmada",
+        "vehiculoId": 5
+      },
+      {
+        "id": 11,
+        "clienteId": 1,
+        "vehiculo": "Toyota Corolla (LAB001)",
+        "fechaInicio": "2027-06-10",
+        "fechaFin": "2027-06-15",
+        "estado": "Cancelada",
+        "vehiculoId": 1
+      },
+      {
+        "id": 13,
+        "clienteId": 1,
+        "vehiculo": "Toyota Corolla (LAB001)",
+        "fechaInicio": "2027-06-10",
+        "fechaFin": "2027-06-15",
+        "estado": "Confirmada",
+        "vehiculoId": 1
+      },
+      {
+        "id": 16,
+        "clienteId": 1,
+        "vehiculo": "Renault Logan (LAB002)",
+        "fechaInicio": "2027-06-10",
+        "fechaFin": "2027-06-15",
+        "estado": "Confirmada",
+        "vehiculoId": 2
+      },
+      {
+        "id": 17,
+        "clienteId": 1,
+        "vehiculo": "Chevrolet Onix (LAB003)",
+        "fechaInicio": "2020-01-01",
+        "fechaFin": "2020-01-03",
+        "estado": "Confirmada",
+        "vehiculoId": 3
+      }
+    ],
+    "milliseconds": 313.106
+  }
+]

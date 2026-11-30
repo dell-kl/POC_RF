@@ -1,0 +1,271 @@
+{
+  "reservas": {
+    "sql": "SELECT * FROM Reservas ORDER BY Id",
+    "rows": [
+      {
+        "Id": 1,
+        "ClienteId": 1,
+        "Estado": "Confirmada",
+        "FechaFin": "2026-11-05",
+        "FechaInicio": "2026-11-02",
+        "Vehiculo": "Vehículo de prueba 01",
+        "VehiculoId": 1
+      },
+      {
+        "Id": 2,
+        "ClienteId": 1,
+        "Estado": "Cancelada",
+        "FechaFin": "2026-11-06",
+        "FechaInicio": "2026-11-03",
+        "Vehiculo": "Vehículo de prueba 02",
+        "VehiculoId": 2
+      },
+      {
+        "Id": 3,
+        "ClienteId": 1,
+        "Estado": "Cancelada",
+        "FechaFin": "2026-11-07",
+        "FechaInicio": "2026-11-04",
+        "Vehiculo": "Vehículo de prueba 03",
+        "VehiculoId": 3
+      },
+      {
+        "Id": 4,
+        "ClienteId": 1,
+        "Estado": "Cancelada",
+        "FechaFin": "2026-11-08",
+        "FechaInicio": "2026-11-05",
+        "Vehiculo": "Vehículo de prueba 04",
+        "VehiculoId": 4
+      },
+      {
+        "Id": 5,
+        "ClienteId": 1,
+        "Estado": "Confirmada",
+        "FechaFin": "2026-11-09",
+        "FechaInicio": "2026-11-06",
+        "Vehiculo": "Vehículo de prueba 05",
+        "VehiculoId": 5
+      },
+      {
+        "Id": 6,
+        "ClienteId": 2,
+        "Estado": "Confirmada",
+        "FechaFin": "2026-11-10",
+        "FechaInicio": "2026-11-07",
+        "Vehiculo": "Vehículo de prueba 06",
+        "VehiculoId": 6
+      },
+      {
+        "Id": 7,
+        "ClienteId": 2,
+        "Estado": "EnCurso",
+        "FechaFin": "2026-11-11",
+        "FechaInicio": "2026-11-08",
+        "Vehiculo": "Vehículo de prueba 07",
+        "VehiculoId": 7
+      },
+      {
+        "Id": 8,
+        "ClienteId": 2,
+        "Estado": "Completada",
+        "FechaFin": "2026-11-12",
+        "FechaInicio": "2026-11-09",
+        "Vehiculo": "Vehículo de prueba 08",
+        "VehiculoId": 8
+      },
+      {
+        "Id": 9,
+        "ClienteId": 2,
+        "Estado": "Cancelada",
+        "FechaFin": "2026-11-13",
+        "FechaInicio": "2026-11-10",
+        "Vehiculo": "Vehículo de prueba 09",
+        "VehiculoId": 9
+      },
+      {
+        "Id": 10,
+        "ClienteId": 2,
+        "Estado": "Confirmada",
+        "FechaFin": "2026-11-14",
+        "FechaInicio": "2026-11-11",
+        "Vehiculo": "Vehículo de prueba 10",
+        "VehiculoId": 10
+      },
+      {
+        "Id": 11,
+        "ClienteId": 1,
+        "Estado": "Cancelada",
+        "FechaFin": "2027-06-15",
+        "FechaInicio": "2027-06-10",
+        "Vehiculo": "Toyota Corolla (LAB001)",
+        "VehiculoId": 1
+      },
+      {
+        "Id": 12,
+        "ClienteId": 2,
+        "Estado": "Confirmada",
+        "FechaFin": "2027-06-15",
+        "FechaInicio": "2027-06-10",
+        "Vehiculo": "Toyota Corolla (LAB001)",
+        "VehiculoId": 1
+      },
+      {
+        "Id": 13,
+        "ClienteId": 1,
+        "Estado": "Confirmada",
+        "FechaFin": "2027-06-15",
+        "FechaInicio": "2027-06-10",
+        "Vehiculo": "Toyota Corolla (LAB001)",
+        "VehiculoId": 1
+      },
+      {
+        "Id": 14,
+        "ClienteId": 2,
+        "Estado": "Confirmada",
+        "FechaFin": "2027-06-18",
+        "FechaInicio": "2027-06-14",
+        "Vehiculo": "Toyota Corolla (LAB001)",
+        "VehiculoId": 1
+      },
+      {
+        "Id": 15,
+        "ClienteId": 2,
+        "Estado": "Confirmada",
+        "FechaFin": "2027-06-15",
+        "FechaInicio": "2027-06-10",
+        "Vehiculo": "Renault Logan (LAB002)",
+        "VehiculoId": 2
+      },
+      {
+        "Id": 16,
+        "ClienteId": 1,
+        "Estado": "Confirmada",
+        "FechaFin": "2027-06-15",
+        "FechaInicio": "2027-06-10",
+        "Vehiculo": "Renault Logan (LAB002)",
+        "VehiculoId": 2
+      },
+      {
+        "Id": 17,
+        "ClienteId": 1,
+        "Estado": "Confirmada",
+        "FechaFin": "2020-01-03",
+        "FechaInicio": "2020-01-01",
+        "Vehiculo": "Chevrolet Onix (LAB003)",
+        "VehiculoId": 3
+      }
+    ]
+  },
+  "overlaps": {
+    "sql": "SELECT a.Id AS reservaA,b.Id AS reservaB,a.ClienteId AS clienteA,b.ClienteId AS clienteB,a.VehiculoId,a.FechaInicio,a.FechaFin,b.FechaInicio AS inicioB,b.FechaFin AS finB FROM Reservas a JOIN Reservas b ON a.Id<b.Id AND a.VehiculoId=b.VehiculoId AND a.FechaInicio<b.FechaFin AND b.FechaInicio<a.FechaFin WHERE a.Estado IN ('Confirmada','EnCurso') AND b.Estado IN ('Confirmada','EnCurso')",
+    "rows": [
+      {
+        "reservaA": 12,
+        "reservaB": 13,
+        "clienteA": 2,
+        "clienteB": 1,
+        "VehiculoId": 1,
+        "FechaInicio": "2027-06-10",
+        "FechaFin": "2027-06-15",
+        "inicioB": "2027-06-10",
+        "finB": "2027-06-15"
+      },
+      {
+        "reservaA": 12,
+        "reservaB": 14,
+        "clienteA": 2,
+        "clienteB": 2,
+        "VehiculoId": 1,
+        "FechaInicio": "2027-06-10",
+        "FechaFin": "2027-06-15",
+        "inicioB": "2027-06-14",
+        "finB": "2027-06-18"
+      },
+      {
+        "reservaA": 13,
+        "reservaB": 14,
+        "clienteA": 1,
+        "clienteB": 2,
+        "VehiculoId": 1,
+        "FechaInicio": "2027-06-10",
+        "FechaFin": "2027-06-15",
+        "inicioB": "2027-06-14",
+        "finB": "2027-06-18"
+      },
+      {
+        "reservaA": 15,
+        "reservaB": 16,
+        "clienteA": 2,
+        "clienteB": 1,
+        "VehiculoId": 2,
+        "FechaInicio": "2027-06-10",
+        "FechaFin": "2027-06-15",
+        "inicioB": "2027-06-10",
+        "finB": "2027-06-15"
+      }
+    ]
+  },
+  "schema": {
+    "sql": "SELECT type,name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name",
+    "rows": [
+      {
+        "type": "index",
+        "name": "IX_Reservas_ClienteId",
+        "sql": "CREATE INDEX \"IX_Reservas_ClienteId\" ON \"Reservas\" (\"ClienteId\")"
+      },
+      {
+        "type": "index",
+        "name": "IX_Reservas_VehiculoId",
+        "sql": "CREATE INDEX \"IX_Reservas_VehiculoId\" ON \"Reservas\" (\"VehiculoId\")"
+      },
+      {
+        "type": "index",
+        "name": "IX_Vehiculos_Placa",
+        "sql": "CREATE UNIQUE INDEX \"IX_Vehiculos_Placa\" ON \"Vehiculos\" (\"Placa\")"
+      },
+      {
+        "type": "table",
+        "name": "Clientes",
+        "sql": "CREATE TABLE \"Clientes\" (\n    \"Id\" INTEGER NOT NULL CONSTRAINT \"PK_Clientes\" PRIMARY KEY AUTOINCREMENT,\n    \"Nombre\" TEXT NOT NULL\n)"
+      },
+      {
+        "type": "table",
+        "name": "Reservas",
+        "sql": "CREATE TABLE \"Reservas\" (\n    \"Id\" INTEGER NOT NULL CONSTRAINT \"PK_Reservas\" PRIMARY KEY AUTOINCREMENT,\n    \"ClienteId\" INTEGER NOT NULL,\n    \"Estado\" TEXT NOT NULL,\n    \"FechaFin\" TEXT NOT NULL,\n    \"FechaInicio\" TEXT NOT NULL,\n    \"Vehiculo\" TEXT NOT NULL,\n    \"VehiculoId\" INTEGER NOT NULL,\n    CONSTRAINT \"CK_Reservas_Estado\" CHECK (\"Estado\" IN ('Confirmada', 'EnCurso', 'Completada', 'Cancelada')),\n    CONSTRAINT \"CK_Reservas_Fechas\" CHECK (\"FechaFin\" >= \"FechaInicio\"),\n    CONSTRAINT \"FK_Reservas_Clientes_ClienteId\" FOREIGN KEY (\"ClienteId\") REFERENCES \"Clientes\" (\"Id\") ON DELETE RESTRICT,\n    CONSTRAINT \"FK_Reservas_Vehiculos_VehiculoId\" FOREIGN KEY (\"VehiculoId\") REFERENCES \"Vehiculos\" (\"Id\") ON DELETE RESTRICT\n)"
+      },
+      {
+        "type": "table",
+        "name": "Vehiculos",
+        "sql": "CREATE TABLE \"Vehiculos\" (\n    \"Id\" INTEGER NOT NULL CONSTRAINT \"PK_Vehiculos\" PRIMARY KEY AUTOINCREMENT,\n    \"Placa\" TEXT COLLATE NOCASE NULL,\n    \"Marca\" TEXT NULL,\n    \"Modelo\" TEXT NOT NULL,\n    \"Color\" TEXT NULL,\n    \"Anio\" INTEGER NULL,\n    \"PrecioPorDiaCentavos\" INTEGER NULL,\n    CONSTRAINT \"CK_Vehiculos_Anio\" CHECK (\"Anio\" IS NULL OR \"Anio\" BETWEEN 1886 AND 2100),\n    CONSTRAINT \"CK_Vehiculos_Precio\" CHECK (\"PrecioPorDiaCentavos\" IS NULL OR \"PrecioPorDiaCentavos\" > 0)\n)"
+      },
+      {
+        "type": "table",
+        "name": "__EFMigrationsHistory",
+        "sql": "CREATE TABLE \"__EFMigrationsHistory\" (\n    \"MigrationId\" TEXT NOT NULL CONSTRAINT \"PK___EFMigrationsHistory\" PRIMARY KEY,\n    \"ProductVersion\" TEXT NOT NULL\n)"
+      },
+      {
+        "type": "table",
+        "name": "__EFMigrationsLock",
+        "sql": "CREATE TABLE \"__EFMigrationsLock\" (\r\n    \"Id\" INTEGER NOT NULL CONSTRAINT \"PK___EFMigrationsLock\" PRIMARY KEY,\r\n    \"Timestamp\" TEXT NOT NULL\r\n)"
+      },
+      {
+        "type": "table",
+        "name": "sqlite_sequence",
+        "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+      }
+    ]
+  },
+  "integrity": {
+    "sql": "PRAGMA integrity_check",
+    "rows": [
+      {
+        "integrity_check": "ok"
+      }
+    ]
+  },
+  "foreign_keys": {
+    "sql": "PRAGMA foreign_key_check",
+    "rows": []
+  }
+}
