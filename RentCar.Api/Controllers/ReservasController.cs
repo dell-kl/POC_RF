@@ -48,6 +48,7 @@ public sealed class ReservasController(RentCarDbContext db) : ControllerBase
         return reserva is null ? NotFound() : Ok(reserva);
     }
 
+    
     [HttpPost]
     [EndpointSummary("Reservar un vehículo")]
     [EndpointDescription("Indica vehiculoId de un auto registrado y fechas yyyy-MM-dd. Hay diez autos iniciales con IDs 1–10; Registrar vehículo devuelve nuevos IDs. El servidor asigna cliente, identificador y estado Confirmada.")]
@@ -63,6 +64,9 @@ public sealed class ReservasController(RentCarDbContext db) : ControllerBase
             return ValidationProblem(ModelState);
         }
 
+        // POC (RF-04): se valida que el vehículo exista, pero no su disponibilidad para las fechas solicitadas.
+        // Dos clientes pueden reservar el mismo vehículo en períodos superpuestos, incluso con una reserva activa.
+        // Falta definir qué estados bloquean la disponibilidad, los límites de fechas y cómo evitar reservas concurrentes.
         var reserva = new Reserva
         {
             ClienteId = ClienteId,
@@ -80,6 +84,8 @@ public sealed class ReservasController(RentCarDbContext db) : ControllerBase
         return CreatedAtAction(nameof(Detalle), new { id = reserva.Id }, response);
     }
 
+    // broken authentitcation
+    
     [HttpPost("{id:int}/cancelacion")]
     [EndpointSummary("Cancelar mi reserva")]
     [EndpointDescription("Actualiza el estado a Cancelada desde cualquiera de los estados definidos. Repetir la cancelación devuelve el mismo resultado.")]
@@ -87,6 +93,9 @@ public sealed class ReservasController(RentCarDbContext db) : ControllerBase
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ReservaResponse>> Cancelar(int id, CancellationToken cancellationToken)
     {
+        // POC (RF-03): se verifica la propiedad, pero no el estado actual de la reserva antes de cancelarla.
+        // El UPDATE permite cancelar reservas Confirmada, EnCurso o Completada; repetir una cancelación mantiene Cancelada.
+        // Falta definir las transiciones permitidas y el comportamiento ante una cancelación repetida.
         // El UPDATE verifica propietario e identificador y confirma la escritura antes del éxito.
         var updated = await MisReservas.Where(reserva => reserva.Id == id)
             .ExecuteUpdateAsync(setters => setters.SetProperty(reserva => reserva.Estado, EstadoReserva.Cancelada),
@@ -94,3 +103,4 @@ public sealed class ReservasController(RentCarDbContext db) : ControllerBase
         return updated == 0 ? NotFound() : await Detalle(id, cancellationToken);
     }
 }
+    
